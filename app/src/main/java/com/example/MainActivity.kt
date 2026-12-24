@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.rounded.AutoFixHigh
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -41,6 +43,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -161,38 +164,49 @@ private fun BugLensApp(
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
             bottomBar = {
                 if (!useRail) {
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surface,
+                    Surface(
+                        color = MaterialTheme.colorScheme.surface,
                         tonalElevation = 4.dp,
-                        windowInsets = WindowInsets.navigationBars,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .windowInsetsPadding(WindowInsets.navigationBars),
                     ) {
-                        Destinations.forEach { dest ->
-                            val selected = uiState.activeTab == dest.tab
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { viewModel.setTab(dest.tab) },
-                                icon = {
-                                    NavTabIcon(
-                                        dest = dest,
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            NavigationBar(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                tonalElevation = 0.dp,
+                                windowInsets = WindowInsets(0, 0, 0, 0),
+                            ) {
+                                Destinations.forEach { dest ->
+                                    val selected = uiState.activeTab == dest.tab
+                                    NavigationBarItem(
                                         selected = selected,
-                                        bugBadgeCount = bugBadgeCount,
+                                        onClick = { viewModel.setTab(dest.tab) },
+                                        icon = {
+                                            NavTabIcon(
+                                                dest = dest,
+                                                selected = selected,
+                                                bugBadgeCount = bugBadgeCount,
+                                            )
+                                        },
+                                        label = {
+                                            Text(
+                                                text = stringResource(dest.labelRes),
+                                                style = MaterialTheme.typography.labelMedium,
+                                            )
+                                        },
+                                        colors = NavigationBarItemDefaults.colors(
+                                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        ),
+                                        modifier = Modifier.testTag(dest.testTag),
                                     )
-                                },
-                                label = {
-                                    Text(
-                                        text = stringResource(dest.labelRes),
-                                        style = MaterialTheme.typography.labelMedium,
-                                    )
-                                },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                                modifier = Modifier.testTag(dest.testTag),
-                            )
+                                }
+                            }
+                            PoweredByFooter()
                         }
                     }
                 }
@@ -288,6 +302,10 @@ private fun BugLensApp(
                                 )
                             }
                         }
+
+                        if (useRail) {
+                            PoweredByFooter()
+                        }
                     }
                 }
             }
@@ -322,6 +340,24 @@ private fun NavTabIcon(
         Icon(
             imageVector = icon,
             contentDescription = stringResource(dest.labelRes),
+        )
+    }
+}
+
+@Composable
+private fun PoweredByFooter() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("powered_by_footer"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
+        Text(
+            text = stringResource(R.string.powered_by_footer),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+            modifier = Modifier.padding(vertical = 6.dp),
         )
     }
 }

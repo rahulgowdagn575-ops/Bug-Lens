@@ -108,4 +108,5 @@
     <string name="btn_show_script">Show Script</string>
     <string name="btn_hide_script">Hide Script</string>
     <string name="speaking_now_label">Speaking: %1$s</string>
+    <string name="powered_by_footer">Powered by Rahul G N</string>
 </resources>
