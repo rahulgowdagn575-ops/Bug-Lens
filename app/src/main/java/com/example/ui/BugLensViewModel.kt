@@ -502,11 +502,15 @@ class BugLensViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Code analysis failed", e)
+                val rawMessage = e.localizedMessage.orEmpty()
+                val displayMessage = if ("Default FirebaseApp is not initialized" in rawMessage) {
+                    "Firebase is not configured in this APK build (app/google-services.json was missing during build). Rebuild the APK with google-services.json included."
+                } else {
+                    rawMessage.ifBlank { "Failed to analyze code. Please try again." }
+                }
                 _uiState.update {
                     it.copy(
-                        analysisState = AnalysisUiState.Error(
-                            e.localizedMessage ?: "Failed to analyze code. Please try again."
-                        )
+                        analysisState = AnalysisUiState.Error(displayMessage)
                     )
                 }
             }

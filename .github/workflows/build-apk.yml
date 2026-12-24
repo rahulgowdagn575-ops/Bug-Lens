@@ -27,7 +27,9 @@ jobs:
         with:
           gradle-version: "9.3.1"
 
-      - name: Prepare debug keystore and env file
+      - name: Prepare debug keystore, env, and Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           if [ ! -f debug.keystore ]; then
             if [ -f debug.keystore.base64 ]; then
@@ -41,6 +43,17 @@ jobs:
           fi
           if [ ! -f .env ] && [ -f .env.example ]; then
             cp .env.example .env
+          fi
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              echo "Restored app/google-services.json from GitHub Secret."
+            else
+              echo "::error::Missing app/google-services.json! Add it to the repo (private only) or set the GOOGLE_SERVICES_JSON GitHub Actions secret before building."
+              exit 1
+            fi
+          else
+            echo "Found app/google-services.json in repository."
           fi
 
       - name: Build Debug APK
@@ -66,7 +79,9 @@ jobs:
           tag_name: v1.0.0
           name: BugLens v1.0.0
           body: |
-            First release of BugLens — paste your code or pick a screenshot to find faulty lines, get a clear summary and improvement tips, view the fixed code with diff, and listen to explanations in regional languages (Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, and more).
+            First release of BugLens — powered by Rahul G N.
+
+            Paste your code or pick a screenshot to find faulty lines, get a clear summary and improvement tips, view the fixed code with diff, and listen to explanations in regional languages (Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, and more).
 
             Download `BugLens.apk` below and open it on your Android phone to install.
           files: BugLens.apk
