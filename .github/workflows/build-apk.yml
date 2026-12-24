@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -48,10 +51,22 @@ jobs:
           else
             gradle :app:assembleDebug --no-daemon
           fi
+          cp app/build/outputs/apk/debug/app-debug.apk BugLens.apk
 
-      - name: Upload BugLens APK
+      - name: Upload BugLens APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: BugLens-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: BugLens.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: BugLens v1.0.0
+          body: |
+            First release of BugLens — paste your code or pick a screenshot to find faulty lines, get a clear summary and improvement tips, view the fixed code with diff, and listen to explanations in regional languages (Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, and more).
+
+            Download `BugLens.apk` below and open it on your Android phone to install.
+          files: BugLens.apk
