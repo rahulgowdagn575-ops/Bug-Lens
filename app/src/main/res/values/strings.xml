@@ -1,0 +1,111 @@
+<resources>
+    <string name="app_name">BugLens</string>
+    <string name="tagline">Catch bugs. Understand why. Ship clean fixes.</string>
+
+    <!-- Navigation -->
+    <string name="nav_analyze">Analyze</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_library">Library</string>
+
+    <!-- Header & actions -->
+    <string name="cd_toggle_theme">Toggle light or dark theme</string>
+    <string name="cd_app_logo">BugLens logo</string>
+    <string name="cd_hero_banner">Abstract code editor panel being scanned by a glowing lens</string>
+    <string name="cd_scan_image">Pick code screenshot to analyze</string>
+    <string name="cd_clear_code">Clear code editor</string>
+    <string name="cd_paste_code">Paste code from clipboard</string>
+    <string name="cd_copy_code">Copy corrected code</string>
+    <string name="cd_share_code">Share corrected code</string>
+    <string name="cd_remove_image">Remove attached code image</string>
+    <string name="cd_back_to_editor">Back to code editor</string>
+    <string name="cd_delete_history">Remove scan from session history</string>
+
+    <!-- Analyze Screen -->
+    <string name="editor_section_title">Source Code</string>
+    <string name="editor_placeholder">Paste or write your code here…\nBugLens detects faulty lines, summarizes every error, coaches you on improvements, and outputs fixed code.</string>
+    <string name="editor_image_attached_hint">Screenshot attached — optional context or notes above</string>
+    <string name="btn_paste">Paste</string>
+    <string name="btn_photo">Photo</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_analyze">Detect Errors &amp; Fix</string>
+    <string name="btn_analyzing">Scanning Code…</string>
+    <string name="analyzing_subtitle">Pinpointing faulty lines, summarizing root causes, and crafting clean fixes</string>
+    <string name="quick_samples_title">Try a buggy sample</string>
+    <string name="error_empty_input">Paste some code or attach a code screenshot to analyze.</string>
+    <string name="error_timeout">Analysis timed out. Please try again with a shorter snippet.</string>
+    <string name="error_empty_response">The AI model returned an empty response. Please try again.</string>
+    <string name="error_parse_response">Could not parse the diagnostic report. Please retry.</string>
+    <string name="error_image_load">Could not read the selected image. Try another photo.</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_dismiss">Dismiss</string>
+
+    <!-- Report Screen -->
+    <string name="report_empty_title">No diagnostic report yet</string>
+    <string name="report_empty_body">Paste a snippet or attach a photo in the Analyze tab to inspect faulty lines, summaries, improvement tips, and corrected code.</string>
+    <string name="report_empty_cta">Go to Analyze</string>
+
+    <string name="section_faulty_title">1. Faulty Code Detected</string>
+    <string name="section_faulty_subtitle">Pinpointed lines &amp; root causes</string>
+    <string name="no_faults_title">No Bugs Detected</string>
+    <string name="no_faults_body">This snippet looks clean and free of syntax or runtime defects. Check the improvement tips below to polish it further.</string>
+
+    <string name="section_summary_title">2. Error Summary</string>
+    <string name="section_summary_subtitle">Overall health &amp; diagnostic overview</string>
+    <string name="label_health_score">Health</string>
+    <string name="label_detected_lang">Language</string>
+    <string name="label_issues_found">Issues</string>
+    <string name="label_critical_count">Critical</string>
+    <string name="label_warning_count">Warnings</string>
+
+    <string name="section_improvements_title">3. Programmer Improvements</string>
+    <string name="section_improvements_subtitle">Best practices &amp; skills to strengthen</string>
+    <string name="label_why_it_matters">Why it matters</string>
+
+    <string name="section_corrected_title">4. Corrected Code</string>
+    <string name="section_corrected_subtitle">Ready-to-run clean implementation</string>
+    <string name="tab_fixed">Fixed</string>
+    <string name="tab_diff">Diff</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_copied">Copied!</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_load_editor">Open in Editor</string>
+    <string name="share_chooser_title">Share corrected code</string>
+    <string name="toast_loaded_in_editor">Corrected code loaded into editor</string>
+    <string name="toast_sample_loaded">Sample loaded into editor</string>
+    <string name="label_line_prefix">Line %1$s</string>
+    <string name="label_root_cause">Faulty snippet</string>
+    <string name="label_fix_hint">Fix</string>
+    <string name="label_key_changes">Key changes applied</string>
+    <string name="label_source_photo">Analyzed from screenshot</string>
+
+    <!-- Library Screen -->
+    <string name="library_history_title">Recent Scans</string>
+    <string name="library_history_empty">Scans from this session appear here so you can jump back to any report.</string>
+    <string name="library_samples_title">Buggy Code Challenges</string>
+    <string name="library_samples_subtitle">Load a real-world buggy snippet into the editor and test your debugging eye.</string>
+    <string name="btn_load_and_scan">Load &amp; Edit</string>
+    <string name="btn_open_report">View Report</string>
+    <string name="lines_count">%1$d lines</string>
+    <string name="bugs_count">%1$d bugs</string>
+    <string name="single_bug_count">1 bug</string>
+    <string name="clean_badge">Clean</string>
+
+    <!-- Read Aloud / Voice Explanation -->
+    <string name="read_aloud_title">Read Me (Voice Guide)</string>
+    <string name="read_aloud_subtitle">Hear every section explained in your language</string>
+    <string name="btn_listen_all">Listen All</string>
+    <string name="btn_stop_audio">Stop</string>
+    <string name="btn_translating_voice">Translating…</string>
+    <string name="cd_listen_section">Listen to this section aloud</string>
+    <string name="cd_stop_section">Stop reading aloud</string>
+    <string name="cd_select_language">Choose explanation language</string>
+    <string name="cd_cycle_speed">Change speaking speed</string>
+    <string name="language_sheet_title">Choose Voice Language</string>
+    <string name="language_sheet_subtitle">Explanations are translated naturally into native script before reading aloud.</string>
+    <string name="language_search_hint">Search language…</string>
+    <string name="language_group_india">Indian Regional Languages</string>
+    <string name="language_group_global">Global Languages</string>
+    <string name="btn_show_script">Show Script</string>
+    <string name="btn_hide_script">Hide Script</string>
+    <string name="speaking_now_label">Speaking: %1$s</string>
+</resources>

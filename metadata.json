@@ -1,0 +1,6 @@
+{
+  "name": "BugLens",
+  "description": "AI-powered code error detector and corrector that highlights faulty code, summarizes issues, suggests programmer improvements, and provides clean fixed code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
