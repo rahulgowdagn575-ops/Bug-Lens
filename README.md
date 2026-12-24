@@ -20,3 +20,7 @@ AI-powered Android code error detector, mentor, and fixer built with Kotlin, Jet
 - **Code Screenshot Analysis:** Pick a screenshot of code using the zero-permission Android Photo Picker for multimodal diagnosis.
 - **Buggy Code Library:** Practice on curated buggy samples in Python, Kotlin, JavaScript, Java, C++, and SQL.
 - **Adaptive Dark & Light Theme:** Toggle between Obsidian Code Studio dark mode and Paper IDE light mode anytime.
+
+## License & Copyright
+
+© 2026 Rahul G N. All rights reserved. See the [LICENSE](LICENSE) file for details.
