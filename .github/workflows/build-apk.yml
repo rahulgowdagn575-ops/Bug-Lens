@@ -100,7 +100,7 @@ jobs:
           tag_name: v1.0.0
           name: BugLens v1.0.0
           body: |
-            BugLens v1.0.0 — Powered by Rahul G N.
+            BugLens v1.0.0 — © 2026 Rahul G N. All rights reserved.
 
             Paste your code or pick a screenshot to find faulty lines, get a clear summary and improvement tips, view the fixed code with diff, and listen to explanations in regional languages (Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, and more).
 
