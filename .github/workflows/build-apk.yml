@@ -27,44 +27,65 @@ jobs:
         with:
           gradle-version: "9.3.1"
 
-      - name: Prepare debug keystore, env, and Firebase config
+      - name: Prepare signing keystore, env, and Firebase config
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          SECRET_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ ! -f debug.keystore ]; then
-            if [ -f debug.keystore.base64 ]; then
-              base64 -d debug.keystore.base64 > debug.keystore
-            else
-              keytool -genkeypair -v -keystore debug.keystore \
-                -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
-                -storepass android -keypass android \
-                -dname "CN=Android Debug,O=Android,C=US"
-            fi
-          fi
           if [ ! -f .env ] && [ -f .env.example ]; then
             cp .env.example .env
           fi
+
           if [ ! -f app/google-services.json ]; then
             if [ -n "$GOOGLE_SERVICES_JSON" ]; then
               printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
               echo "Restored app/google-services.json from GitHub Secret."
             else
-              echo "::error::Missing app/google-services.json! Add it to the repo (private only) or set the GOOGLE_SERVICES_JSON GitHub Actions secret before building."
+              echo "::error::Missing app/google-services.json! Set the GOOGLE_SERVICES_JSON GitHub Actions secret before building."
               exit 1
             fi
           else
             echo "Found app/google-services.json in repository."
           fi
 
-      - name: Build Debug APK
+          if [ ! -f app/src/main/res/values/firebase_applet_config.xml ]; then
+            echo "::warning::app/src/main/res/values/firebase_applet_config.xml not found! Release reCAPTCHA App Check may fail without recaptcha_site_key."
+          else
+            echo "Found app/src/main/res/values/firebase_applet_config.xml."
+          fi
+
+          if [ -n "$SECRET_KEYSTORE_B64" ] && [ -n "$SECRET_STORE_PASSWORD" ] && [ -n "$SECRET_KEY_PASSWORD" ]; then
+            printf '%s' "$SECRET_KEYSTORE_B64" | base64 -d > my-upload-key.jks
+            STORE_PASS="$SECRET_STORE_PASSWORD"
+            KEY_PASS="$SECRET_KEY_PASSWORD"
+            echo "Using persistent release keystore from GitHub Secrets."
+          else
+            RAND_PASS="$(openssl rand -hex 12)"
+            echo "::add-mask::$RAND_PASS"
+            STORE_PASS="$RAND_PASS"
+            KEY_PASS="$RAND_PASS"
+            keytool -genkeypair -v -keystore my-upload-key.jks \
+              -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
+              -dname "CN=BugLens,O=BugLens,C=IN"
+            echo "Generated ephemeral release keystore for CI build."
+          fi
+
+          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+
+      - name: Build Release APK
         run: |
           if [ -f gradlew ]; then
             chmod +x gradlew
-            ./gradlew :app:assembleDebug --no-daemon
+            ./gradlew :app:assembleRelease --no-daemon
           else
-            gradle :app:assembleDebug --no-daemon
+            gradle :app:assembleRelease --no-daemon
           fi
-          cp app/build/outputs/apk/debug/app-debug.apk BugLens.apk
+          cp app/build/outputs/apk/release/app-release.apk BugLens.apk
 
       - name: Upload BugLens APK Artifact
         uses: actions/upload-artifact@v4
@@ -79,7 +100,7 @@ jobs:
           tag_name: v1.0.0
           name: BugLens v1.0.0
           body: |
-            First release of BugLens — powered by Rahul G N.
+            BugLens v1.0.0 — Powered by Rahul G N.
 
             Paste your code or pick a screenshot to find faulty lines, get a clear summary and improvement tips, view the fixed code with diff, and listen to explanations in regional languages (Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, Urdu, and more).
 
